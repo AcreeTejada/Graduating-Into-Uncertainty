@@ -79,7 +79,7 @@ ui <- dashboardPage( #used ?dashboardSidebar to identify structure
       inputId = "countries", 
       label = "Select countries (max 5)", 
       choices = all_countries,
-      selected = c("United States", "United Kingdom", "Germany", "Japan", "South Korea"), 
+      selected = c("USA", "UK", "Germany", "Japan", "South Korea"), 
       multiple = TRUE, 
       options = list(maxItems = 5)
     ), 
