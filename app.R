@@ -315,21 +315,66 @@ server <- function(input, output) {
       rename(Country = name, Correlation = correlation)
   }, digits = 3)
   
-  output$interpretation <- renderUI({ #Received AI assistance regarding how to have interpretations link to correlation results
-    req(length(input$variables) == 2)
-    rows <- corr_data() |>
-      mutate(
-        strength = case_when(
-          abs(correlation) >= 0.5 ~"strong", 
-          abs(correlation) >= 0.2 ~"moderate", 
-          TRUE ~"weak"
-        ), 
-        color = case_when(
-          strength == "strong" ~"#1a6eb5", 
-          strength == "moderate" ~"#b57c1a", 
-          TRUE ~"#b51a1a"
-        )
+  output$interpretation <- renderUI({
+  req(length(input$variables) == 2)
+
+  variable_labels <- c(
+    unemployment = "youth unemployment",
+    inflation = "inflation",
+    internetacc = "internet access"
+  )
+
+  var1 <- variable_labels[[input$variables[1]]]
+  var2 <- variable_labels[[input$variables[2]]]
+
+  rows <- corr_data() |>
+    mutate(
+      strength = case_when(
+        abs(correlation) >= 0.5 ~ "strong",
+        abs(correlation) >= 0.2 ~ "moderate",
+        TRUE ~ "weak"
+      ),
+      direction = case_when(
+        correlation > 0 ~ "positive",
+        correlation < 0 ~ "negative",
+        TRUE ~ "zero"
+      ),
+      color = case_when(
+        strength == "strong" ~ "#1a6eb5",
+        strength == "moderate" ~ "#b57c1a",
+        TRUE ~ "#b51a1a"
       )
+    )
+
+  if (nrow(rows) == 0) {
+    return(p("Insufficient data to calculate correlations."))
+  }
+
+  tagList(
+    pmap(rows, function(name, correlation, strength,
+                        direction, color, ...) {
+      tags$p(
+        style = paste0(
+          "border-left: 3px solid ", color, ";",
+          "padding-left: 8px; margin-bottom: 10px;",
+          "font-size: 13px;"
+        ),
+        tags$strong(name),
+        "shows a",
+        tags$span(
+          style = paste0("color:", color, ";font-weight:500;"),
+          paste(strength, direction)
+        ),
+        paste("correlation between", var1, "and", var2),
+        sprintf("(r = %.3f).", correlation)
+      )
+    }),
+    tags$p(
+      tags$em("Correlation does not imply causation."),
+      style = "color: gray; font-size: 12px;"
+    )
+  )
+})
     
     # We had the idea of putting correlation information, for people to undertsand the 
     # results they are looking at easier
