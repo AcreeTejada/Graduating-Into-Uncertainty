@@ -162,6 +162,12 @@ The repository also includes the Datathon presentation, dashboard screenshots, a
 - Dashboard averages are not population-weighted.
 - Factors such as education, automation, labor policies, and other economic conditions are not directly included in the analysis.
 
+## Datathon Presentation
+
+Our team presented our methodology, interactive dashboard, and key findings at the 2026 Lawrence University Datathon, earning 1st Runner-Up.
+
+[View the Datathon Presentation (PDF)](LU%20DataThon%202026.pdf)
+
 ## Challenges and Lessons Learned
 
 One of the biggest challenges was working with incomplete economic data. Some countries had insufficient observations to calculate meaningful correlations, which initially caused errors in the dashboard's interpretation section.
