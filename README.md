@@ -112,18 +112,6 @@ Built on the collaborative classroom project to develop an individual data story
 
 The presentation earned first runner-up at the 2026 Lawrence University Datathon.
 
-## Recognition
-
-I earned **1st Runner-Up at the 2026 Lawrence University Datathon** for my independent continuation of this project, demonstrating my ability to analyze global datasets, develop interactive visualizations, and communicate meaningful findings.
-
-<p align="center">
-  <img src="1st%20Runner%20Up%20Datathon%202026.JPEG" alt="Lawrence University Datathon 2026 Award Photograph" width="600">
-</p>
-
-<p align="center">
-  <em>Receiving the 1st Runner-Up award at the 2026 Lawrence University Datathon.</em>
-</p>
-
 ### Portfolio Improvements — December 2026
 
 Revisited the dashboard to improve its statistical interpretations, handling of incomplete data, and animated visualization.
@@ -179,6 +167,18 @@ The repository also includes the Datathon presentation, dashboard screenshots, a
 Building upon the original collaborative classroom project, I independently continued its development and presented my methodology, interactive dashboard, and key findings at the 2026 Lawrence University Datathon.
 
 [View the Datathon Presentation (PDF)](LU%20DataThon%202026.pdf)
+
+## Recognition
+
+I earned **1st Runner-Up at the 2026 Lawrence University Datathon** for my independent continuation of this project, demonstrating my ability to analyze global datasets, develop interactive visualizations, and communicate meaningful findings.
+
+<p align="center">
+  <img src="1st%20Runner%20Up%20Datathon%202026.JPEG" alt="Lawrence University Datathon 2026 Award Photograph" width="600">
+</p>
+
+<p align="center">
+  <em>Receiving the 1st Runner-Up award at the 2026 Lawrence University Datathon.</em>
+</p>
 
 ## Challenges and Lessons Learned
 
