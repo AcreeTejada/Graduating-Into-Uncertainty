@@ -114,14 +114,14 @@ The presentation earned first runner-up at the 2026 Lawrence University Datathon
 
 ## Recognition
 
-Our team earned **1st Runner-Up at the 2026 Lawrence University Datathon**, demonstrating our ability to collaboratively analyze global datasets, develop an interactive dashboard, and communicate meaningful findings.
+I earned **1st Runner-Up at the 2026 Lawrence University Datathon** for my independent continuation of this project, demonstrating my ability to analyze global datasets, develop interactive visualizations, and communicate meaningful findings.
 
 <p align="center">
   <img src="1st%20Runner%20Up%20Datathon%202026.JPEG" alt="Lawrence University Datathon 2026 Award Photograph" width="600">
 </p>
 
 <p align="center">
-  <em>Celebrating our 1st Runner-Up achievement at the 2026 Lawrence University Datathon.</em>
+  <em>Receiving the 1st Runner-Up award at the 2026 Lawrence University Datathon.</em>
 </p>
 
 ### Portfolio Improvements — December 2026
