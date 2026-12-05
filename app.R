@@ -1,14 +1,25 @@
-###################################################################################
-# PHASE 2 APP
-# AUTHORS: Acree, Anwar
-
-# This R script needs to be submitted by 2 PM, Tuesday, March 17
-# It should contain all relevant codes you have used to generate the Shiny app
-# Do NOT include codes that you have experimented with, or is not connected to the app
-
-# please use comments to mark your contributions to the app
-# please use explanatory comments for every piece of code that goes beyond our classwork
-###################################################################################
+################################################################################
+# Project: Graduating Into Uncertainty
+#
+# Original Authors: Acree Tejada and Anwar Gafar
+# Portfolio Updates: Acree Tejada
+#
+# Institution: Lawrence University
+# Original Course: Data Scientific Programming — Winter 2026
+# Recognition: 1st Runner-Up — Lawrence University Datathon 2026
+# Last Updated: December 2026
+#
+# Description:
+# An interactive R Shiny dashboard exploring relationships between
+# youth unemployment, inflation, and internet access across 186
+# countries from 2005 to 2024.
+#
+# Data Source: Gapminder
+#
+# Originally developed as a collaborative classroom project.
+# Independently extended for the Datathon and later improved
+# for portfolio presentation by Acree Tejada.
+################################################################################
 
 # install and load required packages here
 
