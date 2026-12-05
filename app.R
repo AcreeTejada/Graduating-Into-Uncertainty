@@ -131,8 +131,8 @@ ui <- dashboardPage( #used ?dashboardSidebar to identify structure
         status = "primary",
         solidHeader = TRUE,
         # AI suggested using plotly for animated interactive chart
-        plotlyOutput("scatter", height = "350px")
-      )
+        plotlyOutput("scatter", height = "350px"),
+        uiOutput("scatter_year_control"))
     ),
     
     # Row 3: Correlation table + interpretation
@@ -273,39 +273,79 @@ server <- function(input, output) {
       theme_minimal()
   })
   
-  # plot_ly with frame = ~year creates a frame-by-frame animation
-  # that plotly renders with a play button and year scrubber.
-  # animation_opts and animation_slider are plotly-specific layout functions
-  # that control animation speed and the appearance of the year slider.
-  output$scatter <-  renderPlotly({
-    req(nrow(filtered()) > 0)
+  # Shiny-controlled animation slider
+  output$scatter_year_control <- renderUI({
+    req(input$yearrange)
     
-    scatter_data <- filtered() |> 
-      # drops any rows where either inflation or unemployment is NA
-      filter(!is.na(inflation), !is.na(unemployment))  
+    if (input$yearrange[1] == input$yearrange[2]) {
+      return(p(paste("Year:", input$yearrange[1])))
+    }
     
-    plot_ly(
-      data = scatter_data,
-      x = ~inflation,
-      y = ~unemployment,
-      color = ~name,
-      frame = ~year,  # animation argument. Creates one fram per year.
-      text = ~name,   # attaches the country name to each point (hover to see)
-      type = "scatter", # specifies that this is a scatterplot
-      mode = "markers", # draws points instead of lines
-      marker = list(size = 12) # dot size is 12
-    ) |> 
-      layout(
-        xaxis = list(title = "Inflation rate (%)"),  # xaxis label
-        yaxis = list(title = "Youth unemployment rate (%)"), # yaxis label
-        legend = list(title = list(text = "Country")) # adds a title above the legend
-      ) |> 
-      # Ai suggested adding animation_opts and animation_slider to the following:
-      # each year lasts 0.8 seconds when playing; moves at a constant speed;
-      # doesn't redraw the entire chart on each frame
-      animation_opts(frame = 800, easing = "linear", redraw = FALSE) |> 
-      # Adds year scrubber below chart; prefix makes it so its "Year" first then the year
-      animation_slider(currentvalue = list(prefix = "Year: "))
+    sliderInput(
+      "scatter_year",
+      "Animation year:",
+      min = input$yearrange[1],
+      max = input$yearrange[2],
+      value = input$yearrange[1],
+      step = 1,
+      sep = "",
+      animate = animationOptions(
+        interval = 1000,
+        loop = FALSE
+      )
+    )
+  })
+  
+  # Scatter plot for the selected animation year
+  output$scatter <- renderPlotly({
+    scatter_data <- filtered() |>
+      filter(!is.na(inflation), !is.na(unemployment))
+    
+    current_year <- if (input$yearrange[1] == input$yearrange[2]) {
+      input$yearrange[1]
+    } else {
+      req(input$scatter_year)
+      input$scatter_year
+    }
+    
+    year_data <- scatter_data |>
+      filter(year == current_year)
+    
+    validate(
+      need(nrow(year_data) > 0,
+           "No available observations for this year.")
+    )
+    
+    country_colors <- setNames(
+      c("steelblue", "tomato", "darkgreen", "purple", "orange")[
+        seq_along(input$countries)
+      ],
+      input$countries
+    )
+    
+    p <- ggplot(
+      year_data,
+      aes(x = inflation, y = unemployment, color = name)
+    ) +
+      geom_point(size = 4) +
+      scale_color_manual(
+        values = country_colors,
+        limits = input$countries,
+        drop = FALSE
+      ) +
+      coord_cartesian(
+        xlim = range(scatter_data$inflation),
+        ylim = range(scatter_data$unemployment)
+      ) +
+      labs(
+        x = "Inflation rate (%)",
+        y = "Youth unemployment rate (%)",
+        color = "Country",
+        title = paste("Year:", current_year)
+      ) +
+      theme_minimal()
+    
+    ggplotly(p)
   })
   
   #Anwar contribution 2 to server
