@@ -126,7 +126,7 @@ ui <- dashboardPage( #used ?dashboardSidebar to identify structure
         plotOutput("lineplot", height = "350px")
       ),
       box(
-        title = "Phillips Curve | Animated Scatter",
+        title = "Inflation vs. Youth Unemployment | Animated Scatter",
         width = 6,
         status = "primary",
         solidHeader = TRUE,
@@ -138,7 +138,7 @@ ui <- dashboardPage( #used ?dashboardSidebar to identify structure
     # Row 3: Correlation table + interpretation
     fluidRow(
       box(
-        title = "Phillips Curve Correlation by Country",
+        title = "Correlation Between Selected Variables by Country",
         width = 6,
         status = "info",  # color: light blue
         solidHeader = TRUE,
