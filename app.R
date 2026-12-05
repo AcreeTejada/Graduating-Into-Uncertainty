@@ -375,30 +375,6 @@ server <- function(input, output) {
     )
   )
 })
-    
-    # We had the idea of putting correlation information, for people to undertsand the 
-    # results they are looking at easier
-    tagList(
-      pmap(rows, function(name, correlation, strength, color,...){ # The ... is to ignore any context that we did not include in the bracket
-        tags$p(
-          style = paste0("border-left:3px solid ", color, ";", #The formatting was aided with AI, as initial results did not look as clean
-                         "padding-left: 8px; margin-bottom: 10px; font-size: 13px;"), 
-          tags$strong(name), "shows a", 
-          tags$span(style = paste0("color:", color,";font-weight:500;"), strength), 
-          "Phillips Curve relationship", 
-          sprintf("(r = %3f).", correlation), # End of AI assistance
-          if(strength == "strong"){
-            "As inflation rises, youth unemployment tends to fall - consistent with classical economic theory."
-          }
-          else if(strength == "moderate"){
-            "Some trade-off exists but the relationship has weakened, consistent with St.Louis Fed findings on the flattening Philips Curve"
-          } else{
-            "Little to no classic trade-off is detectable - structural factors such as automation, labor policy, or informality may be overriding the relationship"
-          }
-        ) #The interpretations were gathered from the Phillips curve definition and explanations
-      })
-    )
-  })
 }
 
 
