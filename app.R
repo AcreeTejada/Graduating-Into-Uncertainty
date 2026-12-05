@@ -175,21 +175,29 @@ server <- function(input, output) {
   # Reactive to compute per-country correlation between the two selected variables
   # This will only run when 2 variables are selected
   corr_data <- reactive({
-    req(length(input$variables) == 2)
-    filtered() |> 
-      group_by(name) |> 
-      summarise(
-        correlation = cor(
-          # accessing a column by a string name stored in a variable
-          .data[[input$variables[1]]],  # returns unemployment
-          .data[[input$variables[2]]],  # returns inflation
-          use = "complete.obs"          # ignores rows with NA and uses complete rows
-        ),
-        .groups = "drop"                # removes grouping 
-      ) |> 
-      filter(!is.na(correlation)) |> # will drop the countries where correlation comes back as NA
-      arrange(correlation)
-  })
+  req(length(input$variables) == 2)
+
+  filtered() |>
+    group_by(name) |>
+    summarise(
+      correlation = {
+        x <- .data[[input$variables[1]]]
+        y <- .data[[input$variables[2]]]
+        valid <- complete.cases(x, y)
+
+        if (sum(valid) >= 3 &&
+            sd(x[valid]) > 0 &&
+            sd(y[valid]) > 0) {
+          cor(x[valid], y[valid])
+        } else {
+          NA_real_
+        }
+      },
+      .groups = "drop"
+    ) |>
+    filter(!is.na(correlation)) |>
+    arrange(correlation)
+})
   
   # Anwar contribution to server
   #Little designing for the KPI values
