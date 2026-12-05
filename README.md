@@ -176,7 +176,7 @@ The repository also includes the Datathon presentation, dashboard screenshots, a
 
 ## Datathon Presentation
 
-Our team presented our methodology, interactive dashboard, and key findings at the 2026 Lawrence University Datathon, earning 1st Runner-Up.
+Building upon the original collaborative classroom project, I independently continued its development and presented my methodology, interactive dashboard, and key findings at the 2026 Lawrence University Datathon.
 
 [View the Datathon Presentation (PDF)](LU%20DataThon%202026.pdf)
 
