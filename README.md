@@ -10,6 +10,12 @@ The project began as a collaborative final assignment in Data Scientific Program
 
 The interactive R Shiny dashboard allows users to explore economic trends, compare countries, and examine relationships between economic indicators.
 
+## Dashboard Preview
+
+![Interactive Shiny Dashboard](Shiny%20Dashboard%20Projection%201.png)
+
+*Interactive R Shiny dashboard exploring global youth unemployment, inflation, and internet access.*
+
 ## Project Motivation
 
 As an undergraduate student, I've become increasingly interested in the economic conditions that young people face when entering the workforce. Having seen changes in inflation and employment over the past few years, I wanted to better understand what these trends could tell us about the economy we're graduating into.
